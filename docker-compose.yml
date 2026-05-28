@@ -1,0 +1,19 @@
+services:
+  mysql_biblioteca:
+    image: mysql:8.0
+    container_name: mysql_biblioteca
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: biblioteca
+    ports:
+      - "3311:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  adminer_biblioteca:
+    image: adminer
+    container_name: adminer_biblioteca
+    restart: always
+    ports:
+      - "8086:8080"
